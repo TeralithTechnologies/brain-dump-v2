@@ -7,7 +7,7 @@
 - Published: https://teralithtechnologies.github.io/brain-dump-v2/
 
 ## Next
-- Owner checks on the iPhone what a desktop cannot (keyboard, border fit, app switcher, restart, offline).
+- Nothing. The app is done: the owner reported on Dec 31 that all checks passed on the iPhone.
 
 ## Releasing
 - Raise the code number in `sw.js` on every release, or the phone keeps the old copy. An update shows after the app has been closed and opened again.
@@ -26,4 +26,4 @@
 - Icon: broken cyan ring on black.
 
 ## Problems
-- Unproven on the iPhone: notes hidden in the app switcher; scrolling with the keyboard open.
+- None open.
