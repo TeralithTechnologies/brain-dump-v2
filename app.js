@@ -355,20 +355,21 @@ scroller.addEventListener('click', e => {
 
 /* ---------- keyboard ---------- */
 
-function fit() {
+// reveal: bring the typing line into view. Off for viewport scrolls, so reading older lists is not undone.
+function fit(reveal = true) {
   const viewport = window.visualViewport;
   if (!viewport) return;
   const open = !!editing && document.documentElement.clientHeight - viewport.height > 120;
   app.classList.toggle('keyboard', open);
   app.style.height = open ? viewport.height + 'px' : '';
   app.style.transform = open ? `translateY(${viewport.offsetTop}px)` : '';
-  if (open) field.scrollIntoView({ block: 'nearest' });
-  else window.scrollTo(0, 0);
+  if (!open) window.scrollTo(0, 0);
+  else if (reveal) field.scrollIntoView({ block: 'nearest' });
 }
 
 if (window.visualViewport) {
-  window.visualViewport.addEventListener('resize', fit);
-  window.visualViewport.addEventListener('scroll', fit);
+  window.visualViewport.addEventListener('resize', () => fit());
+  window.visualViewport.addEventListener('scroll', () => fit(false));
 }
 
 /* ---------- Face ID ---------- */

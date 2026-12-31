@@ -3,9 +3,10 @@
 ## Done
 - Face ID and airplane mode confirmed on the iPhone with a test page.
 - Full app built (`index.html`, `app.js`, `sw.js`). Features 1-12 checked in a desktop browser with Face ID faked.
+- Reviewer trial: no failed checks on desktop.
+- Published: https://teralithtechnologies.github.io/brain-dump-v2/
 
 ## Next
-- Reviewer trial, then publish: https://teralithtechnologies.github.io/brain-dump-v2/
 - Owner checks on the iPhone what a desktop cannot (keyboard, border fit, app switcher, restart, offline).
 
 ## Releasing
@@ -23,3 +24,6 @@
 - Tapping anywhere starts a list when the note is empty. The app always unlocks to the note, not History.
 - Border: the mockup's SVG stretched to fit inside the safe area, with line widths kept.
 - Icon: broken cyan ring on black.
+
+## Problems
+- Unproven on the iPhone: notes hidden in the app switcher; scrolling with the keyboard open.
