@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dump v2">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Dump v2</title>
+<style>
+body{margin:0;background:#000;color:#e8eef2;font:18px -apple-system,system-ui,sans-serif;
+  padding:calc(env(safe-area-inset-top) + 24px) 32px calc(env(safe-area-inset-bottom) + 24px)}
+h1{font-size:20px;color:#4fd8ff;margin:0 0 16px}
+button{display:block;width:100%;margin:12px 0;padding:14px;font:inherit;background:#000;color:#e8eef2;border:1px solid #4fd8ff;border-radius:6px}
+pre{white-space:pre-wrap;font:14px ui-monospace,Menlo,monospace;line-height:1.5}
+</style>
+</head>
+<body>
+<h1>Face ID test</h1>
+<div id="state">Locked</div>
+<button id="setup">1. Set up passkey (once)</button>
+<button id="unlock">2. Unlock with Face ID</button>
+<pre id="log"></pre>
+<script src="facetest.js"></script>
+</body>
+</html>
