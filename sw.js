@@ -3,8 +3,8 @@
 
 const PREFIX = 'brain-dump-';
 const SUFFIX = '-v2';
-const CACHE = PREFIX + 'code-1' + SUFFIX;
-const FILES = ['./', 'index.html', 'facetest.js', 'manifest.webmanifest', 'icon.png'];
+const CACHE = PREFIX + 'code-2' + SUFFIX;
+const FILES = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -25,19 +25,13 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Network first so updates arrive; the cached copy serves when offline.
+// Saved copy first, so the app opens at once. Raise the code number on every release.
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== location.origin) return;
   event.respondWith(
-    fetch(request, { cache: 'no-cache' })
-      .then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(request, copy));
-        }
-        return response;
-      })
-      .catch(() => caches.open(CACHE).then(cache => cache.match(request, { ignoreSearch: true })))
+    caches.open(CACHE)
+      .then(cache => cache.match(request, { ignoreSearch: true }))
+      .then(saved => saved || fetch(request))
   );
 });
